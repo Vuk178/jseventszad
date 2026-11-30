@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knjižnica</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/main.js"></script>
+</head>
+
+<body>
+    <main class="container">
+        <h1>Knjižnica</h1>
+
+        <div id="hint" class="hint">
+            <p>Savjet: tipka Esc u polju za pretragu briše upisani pojam.</p>
+            <button id="hint-close" type="button">Zatvori</button>
+        </div>
+
+        <form id="add-form" novalidate>
+            <h2>Nova knjiga</h2>
+
+            <div class="field">
+                <label for="title">Naziv</label>
+                <input id="title" name="title" type="text" required minlength="2" aria-describedby="title-error">
+                <p id="title-error" class="error"></p>
+            </div>
+
+            <div class="form-row">
+                <div class="field">
+                    <label for="genre">Žanr</label>
+                    <select id="genre" name="genre" required aria-describedby="genre-error">
+                        <option value="">Odaberi žanr</option>
+                        <option value="biografija">Biografija</option>
+                        <option value="dokumentarna">Dokumentarna</option>
+                        <option value="drama">Drama</option>
+                        <option value="znanstvena-fantastika">Znanstvena fantastika</option>
+                    </select>
+                    <p id="genre-error" class="error"></p>
+                </div>
+
+                <div class="field">
+                    <label for="pages">Broj stranica</label>
+                    <input id="pages" name="pages" type="number" required min="1" max="5000" step="1">
+                    <p id="pages-error" class="error"></p>
+                </div>
+            </div>
+
+            <label class="checkbox">
+                <input name="read" type="checkbox">
+                Već pročitano
+            </label>
+
+            <button type="submit" class="primary-button">Dodaj</button>
+            <p id="message" aria-live="polite" class="message"></p>
+        </form>
+
+        <div class="filters">
+            <input id="search" type="search" placeholder="Pretraži po nazivu" aria-label="Pretraga">
+
+            <select id="genre-filter" aria-label="Žanr">
+                <option value="all">Svi žanrovi</option>
+            </select>
+
+            <select id="sort" aria-label="Sortiranje">
+                <option value="title">Naslov</option>
+                <option value="pages-asc">Stranice od manje</option>
+                <option value="pages-desc">Stranice od više</option>
+            </select>
+        </div>
+
+        <p id="counter" class="counter"></p>
+        <ul id="list"></ul>
+        <p id="empty" hidden>Nema knjiga koje odgovaraju odabiru</p>
+    </main>
+</body>
+</html>
